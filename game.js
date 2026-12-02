@@ -107,7 +107,7 @@ function genMelds(hand, okey) {
   return res;
 }
 function aiFindOpening(hand, okey) {
-  const cands = genMelds(hand, okey);
+  const cands = genMelds(hand, okey).filter((c) => !c.meld.some((t) => isWild(t, okey)));
   cands.sort((a, b) => b.value - a.value);
   const chosen = [];
   const used = new Set();
@@ -222,6 +222,9 @@ class Game {
     if (tiles.length !== ids.length) return err('Seçilen taşlar elinde değil.');
     const m = evalMeld(tiles, this.okey);
     if (!m || m.type !== type) return err(`Geçersiz ${type === 'seri' ? 'seri' : 'grup'}.`);
+    if (!p.opened && tiles.some((t) => isWild(t, this.okey))) {
+      return err('Açarken joker (okey/yıldız) kullanamazsın.');
+    }
     if (!p.opened) {
       p.staging.push(tiles);
       tiles.forEach((t) => removeFrom(p.hand, t));
