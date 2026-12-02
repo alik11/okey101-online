@@ -18,7 +18,9 @@ function shuffle(a) {
     [a[i], a[j]] = [a[j], a[i]];
   }
 }
-function isWild(t, okey) { return t.color === 'yildiz' || (t.color === okey.color && t.num === okey.num); }
+// Gerçek okey (göstergenin bir üstü) wild/joker'dir.
+// Sahte okey (yıldız) ise sadece gerçek okeyin yerine geçer (wild değildir).
+function isWild(t, okey) { return t.color === okey.color && t.num === okey.num; }
 function tileName(t) { return t.color === 'yildiz' ? '★ Yıldız' : `[${COLOR_TR[t.color]} ${t.num}]`; }
 function removeFrom(hand, tile) {
   const i = hand.findIndex((t) => t.id === tile.id);
@@ -58,8 +60,11 @@ function evalSeri(real, jokers, size) {
 }
 function evalMeld(tiles, okey) {
   if (tiles.length < 3) return null;
-  const real = tiles.filter((t) => !isWild(t, okey));
-  const jokers = tiles.length - real.length;
+  // Gerçek okey = wild/joker. Sahte okey (yıldız) = sadece gerçek okeyin yerine geçer (wild değil).
+  const jokers = tiles.filter((t) => isWild(t, okey)).length;
+  const real = tiles
+    .filter((t) => !isWild(t, okey))
+    .map((t) => (t.color === 'yildiz' ? { color: okey.color, num: okey.num } : t));
   if (real.length < 1) return null;
   const g = evalGrup(real, jokers, tiles.length);
   if (g) return { type: 'grup', value: g };
@@ -107,7 +112,7 @@ function genMelds(hand, okey) {
   return res;
 }
 function aiFindOpening(hand, okey) {
-  const cands = genMelds(hand, okey).filter((c) => !c.meld.some((t) => isWild(t, okey)));
+  const cands = genMelds(hand, okey);
   cands.sort((a, b) => b.value - a.value);
   const chosen = [];
   const used = new Set();
@@ -122,7 +127,7 @@ function aiFindOpening(hand, okey) {
 function aiChooseDiscard(hand, okey) {
   let best = null, bestScore = Infinity;
   for (const t of hand) {
-    if (isWild(t, okey)) continue;
+    if (isWild(t, okey) || t.color === 'yildiz') continue;
     let usefulness = 0;
     for (const o of hand) {
       if (o.id === t.id) continue;
@@ -222,9 +227,6 @@ class Game {
     if (tiles.length !== ids.length) return err('Seçilen taşlar elinde değil.');
     const m = evalMeld(tiles, this.okey);
     if (!m || m.type !== type) return err(`Geçersiz ${type === 'seri' ? 'seri' : 'grup'}.`);
-    if (!p.opened && tiles.some((t) => isWild(t, this.okey))) {
-      return err('Açarken joker (okey/yıldız) kullanamazsın.');
-    }
     if (!p.opened) {
       p.staging.push(tiles);
       tiles.forEach((t) => removeFrom(p.hand, t));
