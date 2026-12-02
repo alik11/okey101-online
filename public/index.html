@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Okey 101 Online</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>🀄 OKEY 101 · ONLINE</h1>
+    <div class="legend hidden" id="legend">
+      <div class="slot" id="gosterge"></div>
+      <div>
+        <label>Gösterge</label>
+        <div id="okeyInfo" style="font-size:13px;font-weight:700;color:#ffd166;"></div>
+      </div>
+      <button class="btn sec" id="leaveBtn">Çık</button>
+    </div>
+  </div>
+
+  <!-- ============ LOBİ ============ -->
+  <div class="card" id="lobby">
+    <h2>Oyuna katıl</h2>
+    <label>Adın</label>
+    <input class="input" id="nameInput" maxlength="16" placeholder="ör. Ahmet">
+    <div class="row">
+      <button class="btn" id="createBtn">Oda Oluştur</button>
+    </div>
+    <label>Oda kodu ile katıl</label>
+    <div class="row">
+      <input class="input" id="codeInput" maxlength="6" placeholder="ör. 7K2Q" style="text-transform:uppercase;">
+      <button class="btn sec" id="joinBtn" style="flex:0 0 auto;">Katıl</button>
+    </div>
+    <div class="errmsg" id="lobbyErr"></div>
+    <div class="hint">Oda oluştur → kodu arkadaşlarınla paylaş. 4 kişiye kadar; eksik koltuklar botlarla doldurulur.</div>
+  </div>
+
+  <!-- ============ BEKLEME ODASI ============ -->
+  <div class="card hidden" id="wait">
+    <h2>Bekleme Odası</h2>
+    <div class="hint">Oda Kodu</div>
+    <div class="roomcode" id="roomCode">----</div>
+    <div class="sharebox">
+      <input class="input" id="shareLink" readonly>
+      <button class="btn sec" id="copyBtn">Kopyala</button>
+    </div>
+    <div class="roomplayers" id="roomPlayers"></div>
+    <div class="row">
+      <button class="btn" id="startBtn">Oyunu Başlat</button>
+    </div>
+    <div class="hint" id="waitHint">Oda sahibi başlatmayı bekliyor…</div>
+    <div class="errmsg" id="waitErr"></div>
+  </div>
+
+  <!-- ============ OYUN TAHTASI ============ -->
+  <div class="hidden" id="board">
+    <div class="opponents" id="opponents"></div>
+
+    <div class="midrow">
+      <div class="pile">
+        <label>Kapalı Deste (<span id="deckCount">0</span>)</label>
+        <div class="deckstack" id="deck" title="Desteden taş çek"></div>
+      </div>
+      <div class="pile">
+        <label>Yerdeki (atık)</label>
+        <div class="slot" id="discardSlot"></div>
+      </div>
+    </div>
+
+    <div class="section-title">Masa (konulan melodlar)</div>
+    <div class="melds" id="table"></div>
+
+    <div class="section-title" id="stagingTitle">Açmak için hazırladığın melodlar <span id="stagingTotal"></span></div>
+    <div class="staging" id="staging"></div>
+
+    <div class="controls">
+      <button class="btn" id="seriBtn">➡️ Seri Yap</button>
+      <button class="btn" id="grupBtn">🟪 Grup Yap</button>
+      <button class="btn" id="openBtn">🚀 Aç (≥101)</button>
+      <button class="btn" id="addBtn">➕ Tabloya Ekle</button>
+      <button class="btn danger" id="discardBtn">🗑️ Taş At</button>
+      <button class="btn sec" id="sortBtn">🔤 Sırala</button>
+    </div>
+
+    <div class="status" id="status"></div>
+    <div class="banner hidden" id="banner"></div>
+    <div class="you"><div id="youInfo"></div></div>
+    <div class="hand" id="hand"></div>
+    <div class="log" id="log"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
