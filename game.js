@@ -172,7 +172,10 @@ class Game {
     this.over = false;
     this.winner = null;
     this.log = [];
-    for (let r = 0; r < 14; r++) for (const p of this.players) p.hand.push(this.deck.pop());
+    for (let r = 0; r < 21; r++) for (const p of this.players) p.hand.push(this.deck.pop());
+    // İlk başlayana 22. taş; direkt oynayabilsin diye drawn=true
+    this.players[0].hand.push(this.deck.pop());
+    this.players[0].drawn = true;
     this.addLog(`Gösterge: ${tileName(this.gosterge)} → Okey: ${COLOR_TR[this.okey.color]} ${this.okey.num}`);
   }
   addLog(m) { this.log.unshift(m); if (this.log.length > 60) this.log.pop(); }
