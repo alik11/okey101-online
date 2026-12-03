@@ -204,6 +204,11 @@ function renderBoard() {
   $('youInfo').innerHTML = `<b>Sen</b> ${you.opened ? '<span class="opened">açtı</span>' : ''} · ${you.hand.length} taş` +
     (you.isTurn && !state.over ? ' <span class="yourturn">▶ sıra sende</span>' : '');
 
+  // Elden çıkmış taşların (seri/grup yapılmış, açılmış, masaya eklenmiş) seçimini temizle.
+  // Aksi halde 'selected' içinde eski id'ler kalır ve taş atarken "tam 1 taş seç" hatası alınır.
+  const handIds = new Set(you.hand.map((t) => t.id));
+  for (const id of [...selected]) if (!handIds.has(id)) selected.delete(id);
+
   // el — taşları mouse ile sürükleyip istediğin sıraya koyabilirsin
   const hand = $('hand');
   if (!dragId) {                       // sürükleme sırasında DOM'u yeniden kurma
